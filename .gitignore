@@ -11,6 +11,8 @@ coverage/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.supabase/
+supabase/.temp/
 .venv/
 venv/
 uploads/
