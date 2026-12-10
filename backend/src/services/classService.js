@@ -31,7 +31,8 @@ async function createClass(teacherId, data) {
   await requireRole(teacherId, "professor");
   return classRepository.createClass(teacherId, {
     ...data,
-    tokenConvite: crypto.randomBytes(24).toString("hex")
+    tokenConvite: crypto.randomBytes(24).toString("hex"),
+    codigoConvite: crypto.randomBytes(6).toString("hex").toUpperCase()
   });
 }
 

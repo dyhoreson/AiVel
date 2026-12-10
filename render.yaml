@@ -16,3 +16,25 @@ services:
         sync: false
       - key: AI_SERVICE_TOKEN
         sync: false
+
+  - type: web
+    name: aivel-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: AI_SERVICE_URL
+        value: https://aivel-ai-service.onrender.com
+      - key: AI_SERVICE_TOKEN
+        sync: false

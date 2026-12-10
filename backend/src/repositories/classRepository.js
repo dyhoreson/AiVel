@@ -2,10 +2,10 @@ const database = require("../config/database");
 
 async function createClass(teacherId, data) {
   const result = await database.query(
-    `INSERT INTO turmas (professor_id, nome, descricao, token_convite)
-     VALUES ($1, $2, $3, $4)
-     RETURNING id, professor_id, nome, descricao, token_convite, criado_em`,
-    [teacherId, data.nome, data.descricao, data.tokenConvite]
+    `INSERT INTO turmas (professor_id, nome, descricao, token_convite, codigo_convite)
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING id, professor_id, nome, descricao, token_convite, codigo_convite, criado_em`,
+    [teacherId, data.nome, data.descricao, data.tokenConvite, data.codigoConvite]
   );
   return result.rows[0];
 }
